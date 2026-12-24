@@ -73,7 +73,42 @@ a constructor which accepts a parameter (this constructor will be called when an
 
 #### loading a class manually using class class feature
 
-
-## OOP
-
 ### Inheritance
+
+- is, has
+- reduces redundancy
+- extends keyword
+
+In java, by default, every constructor has a method, even if not explicitly written o rmentioned in code, it executes first, even if you dont want it to, that's the 'super()' method.
+
+super()= call default constructor of super class
+if parameter is explicitly mentioned in a super method, then the parameterised constructor of super class will be called instead of default 
+
+
+eevery class in java extends the object class, even if you dont mention it, so basically 'object' class is the default superclass for every class you create
+
+Another method we have is 'this()', if we use this() we can call the default method of same class instead of superclass
+
+### Method overriding
+
+### Packages
+
+- package keyword
+- import package.class
+
+### Access Modifiers
+
+- public, private, protected, 
+- no need to explicitly mention public when vars are in same package
+
+| Accessibility | `public` | `protected` | `default` | `private` |
+|---|:---:|:---:|:---:|:---:|
+| Same class | Yes | Yes | Yes | Yes |
+| Same package subclass | Yes | Yes | Yes | No |
+| Same package non-subclass | Yes | Yes | Yes | No |
+| Different package subclass | Yes | Yes* | No | No |
+| Different package non-subclass | Yes | No | No | No |
+
+- `protected` – Accessible within the same package and in subclasses outside the package.
+
+*Note: Protected members in a different-package subclass have additional inheritance/reference restrictions.*
