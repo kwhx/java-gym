@@ -52,4 +52,28 @@ nums[2]=new int[2]; // specifying the size of third array of nums
 
 ### this keyword
 
-5:05
+this refers to the current object which is calling the method, that's all, we dont need to separately pass teh object to the method rather we directly use "this"
+
+
+### Constructors
+
+when an object is created, all fields in heap memory will be 0 or null, weuse constructors to set the value during object creation
+
+constructor name shall be the same as name of class
+a constructor looks exact;ly like a method, with teh different that you dont mention type of data to be returned (a constructor never returns anything)
+
+everytime you create an object, the constructor is called automatically, you dont need to explicitly call constructor in main unlike methods 
+
+a constructor which accepts a parameter (this constructor will be called when an object is created with parameters passed during creation) is called a parameterised constructor
+
+### static keyword
+
+- vars, methods, the static block
+
+
+#### loading a class manually using class class feature
+
+
+## OOP
+
+### Inheritance

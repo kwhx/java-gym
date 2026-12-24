@@ -1,16 +1,29 @@
-class Account{
-    private double balance;
-    public void setBalance(double amount){
-        balance=amount;
+class Car{
+    private String model;
+    private int year;
+    public Car(String model, int year){
+        this.model=model;
+        this.year=year;
     }
-    public double getBalance(){
-        return balance;
+    public void setModel(String model){
+        this.model=model;
+    }
+    public void setYear(int year){
+        this.year=year;
+    }
+    public String getModel(){
+        return model;
+    }
+    public int getYear(){
+        return year;
     }
 }
 class scratch{
     public static void main(String args[]){
-        Account acc=new Account();
-        acc.setBalance(1250.50);
-        System.out.println(acc.getBalance());
+        Car c=new Car("Civic", 2020);
+        System.out.println(c.getModel()+" "+c.getYear());
+        c.setModel("Accord");
+        c.setYear(2024);
+        System.out.println(c.getModel()+" "+c.getYear());
     }
 }
