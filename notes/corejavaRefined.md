@@ -386,6 +386,26 @@ import java.util.Scanner;
 - `public` is the least restricted.
 - A different-package child can use a protected member through inheritance, with special reference rules.
 
+```java
+class Parent {
+    public int a = 1;
+    protected int b = 2;
+    int c = 3;          // default access
+    private int d = 4;
+}
+
+class Child extends Parent {
+    void show() {
+        System.out.println(a); // public: yes
+        System.out.println(b); // protected: yes
+        System.out.println(c); // default: yes in same package
+        // System.out.println(d); // private: no
+    }
+}
+```
+
+Recall: Which modifier would you use for a field that should be used only inside its class?
+
 ## Polymorphism
 
 Polymorphism means one name can have different forms.
@@ -552,4 +572,422 @@ Animal animal = new Animal() {
 ```
 
 Recall: Does a non-static inner class need an outer object? Does a static nested class need one? Why is an anonymous class called anonymous?
+
+
+
+## Interfaces
+
+- An interface is a contract.
+- A class uses `implements` to follow that contract.
+- Interface methods without a body are public and abstract by default.
+- Interface fields are public, static, and final by default.
+- One class can implement more than one interface.
+- An interface can extend another interface.
+- An interface reference can point to an object of an implementing class.
+
+```java
+interface Printable {
+    void print(); // public and abstract by default
+}
+
+interface Scannable {
+    void scan();
+}
+
+class Machine implements Printable, Scannable {
+    @Override
+    public void print() {
+        System.out.println("Printing");
+    }
+
+    @Override
+    public void scan() {
+        System.out.println("Scanning");
+    }
+}
+
+Printable machine = new Machine();
+machine.print();
+```
+
+### Types of interfaces
+
+Normal interface:
+
+```java
+interface Vehicle {
+    void start();
+    void stop();
+}
+```
+
+Functional interface / SAM:
+
+- SAM means Single Abstract Method.
+- It has exactly one abstract method.
+- `@FunctionalInterface` asks the compiler to check this rule.
+
+```java
+@FunctionalInterface
+interface Greeting {
+    void say(String name);
+}
+```
+
+Marker interface:
+
+- It has no methods.
+- It marks a class as having some special property.
+
+```java
+interface SafeToSave {
+}
+
+class Report implements SafeToSave {
+}
+```
+
+Recall: What is the difference between `extends` and `implements`? Can a class implement two interfaces?
+
+## Lambda expressions
+
+- A lambda is a short way to write an implementation of a functional interface.
+- It can be used only where a SAM/functional interface is expected.
+- The arrow is `->`.
+- The left side has parameters. The right side has the action.
+
+```java
+@FunctionalInterface
+interface Printer {
+    void print(String text);
+}
+
+Printer printer = text -> System.out.println(text);
+printer.print("Hello");
+```
+
+With a return value:
+
+```java
+@FunctionalInterface
+interface Adder {
+    int add(int a, int b);
+}
+
+Adder adder = (a, b) -> a + b;
+System.out.println(adder.add(2, 3)); // 5
+```
+
+The same idea with an anonymous inner class is longer:
+
+```java
+Adder adder = new Adder() {
+    @Override
+    public int add(int a, int b) {
+        return a + b;
+    }
+};
+```
+
+Recall: Why can the `Printer` interface use a lambda? What does the arrow separate?
+
+## Enums
+
+- An enum contains a fixed set of named constants.
+- Each constant is an object of the enum type.
+- Enum constants are normally written in uppercase.
+- Use `.values()` to get all constants.
+- Use `.ordinal()` to get the position, starting at `0`.
+- An enum can be used in a `switch`.
+- An enum can have fields, methods, and a constructor.
+- Enum constants cannot be extended like normal classes.
+
+```java
+enum Day {
+    MONDAY, TUESDAY, WEDNESDAY
+}
+
+Day today = Day.MONDAY;
+System.out.println(today);           // MONDAY
+System.out.println(today.ordinal()); // 0
+
+for (Day day : Day.values()) {
+    System.out.println(day);
+}
+
+switch (today) {
+    case MONDAY -> System.out.println("Start");
+    case TUESDAY -> System.out.println("Continue");
+    case WEDNESDAY -> System.out.println("Middle");
+}
+```
+
+Enum with a constructor:
+
+```java
+enum Level {
+    LOW(1), HIGH(2);
+
+    private final int number;
+
+    Level(int number) {
+        this.number = number;
+    }
+
+    int getNumber() {
+        return number;
+    }
+}
+
+System.out.println(Level.HIGH.getNumber()); // 2
+```
+
+Recall: Why use an enum instead of plain strings? What does `.values()` return?
+
+## Annotations
+
+- An annotation is metadata about code.
+- It gives extra information to the compiler or tools.
+- It usually starts with `@`.
+- `@Override` asks the compiler to check an override.
+- `@Deprecated` warns that an old item should not normally be used.
+- Frameworks use annotations heavily.
+
+```java
+class Parent {
+    void show() {
+    }
+}
+
+class Child extends Parent {
+    @Override
+    void show() {
+    }
+
+    @Deprecated
+    void oldMethod() {
+    }
+}
+```
+
+Recall: Is an annotation the same as a method? What does `@Override` check?
+
+## Exceptions
+
+- A compile-time error stops code from compiling.
+- A runtime error happens while the program is running.
+- A logical error lets the program run but gives the wrong result.
+- An exception is an object that represents a problem during execution.
+- We can handle exceptions; we do not normally handle serious `Error` objects.
+- Put risky code in `try`.
+- Handle the problem in `catch`.
+- `finally` runs after `try`/`catch`, normally whether an exception happened or not.
+
+```java
+try {
+    int result = 10 / 0;
+    System.out.println(result);
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+} finally {
+    System.out.println("Finished");
+}
+```
+
+### Common exception classes
+
+```java
+int[] numbers = {1, 2};
+
+try {
+    System.out.println(numbers[5]);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Index is outside the array");
+}
+
+try {
+    String value = null;
+    System.out.println(value.length());
+} catch (NullPointerException e) {
+    System.out.println("Value is null");
+}
+```
+
+### Exception hierarchy
+
+```text
+Object
+└── Throwable
+    ├── Error
+    └── Exception
+        ├── RuntimeException     (unchecked)
+        │   ├── ArithmeticException
+        │   ├── NullPointerException
+        │   └── ArrayIndexOutOfBoundsException
+        ├── IOException          (checked)
+        └── SQLException         (checked)
+```
+
+- Unchecked exceptions extend `RuntimeException`.
+- Checked exceptions are checked by the compiler.
+- A parent `catch` must come after a child `catch`.
+
+```java
+try {
+    int value = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Arithmetic problem");
+} catch (Exception e) {
+    System.out.println("Other exception");
+}
+```
+
+Recall: What is the difference between a compile-time error and an exception? Why must the general `Exception` catch come last?
+
+### `throw` keyword
+
+- `throw` manually creates or sends one exception.
+- It is used inside a method or block.
+
+```java
+static void checkAge(int age) {
+    if (age < 18) {
+        throw new IllegalArgumentException("Age is too small");
+    }
+    System.out.println("Allowed");
+}
+
+try {
+    checkAge(15);
+} catch (IllegalArgumentException e) {
+    System.out.println(e.getMessage());
+}
+```
+
+### Custom exceptions
+
+- A custom exception is an exception class made for your own problem.
+- It can extend `Exception` for a checked exception.
+- It can extend `RuntimeException` for an unchecked exception.
+
+```java
+class InvalidAmountException extends Exception {
+    InvalidAmountException(String message) {
+        super(message);
+    }
+}
+
+static void withdraw(double amount) throws InvalidAmountException {
+    if (amount <= 0) {
+        throw new InvalidAmountException("Amount must be positive");
+    }
+}
+```
+
+### `throws` keyword
+
+- `throws` appears in a method declaration.
+- It tells the caller that the method may pass an exception to it.
+- The caller must handle it or declare it too.
+
+```java
+static void readData() throws java.io.IOException {
+    throw new java.io.IOException("File problem");
+}
+
+try {
+    readData();
+} catch (java.io.IOException e) {
+    System.out.println("Handled by the caller");
+}
+```
+
+Recall: What is the difference between `throw` and `throws`?
+
+## Input and output (I/O)
+
+- I/O means input and output.
+- Input reads data into the program.
+- Output sends data out of the program.
+- `Scanner` is a simple choice for keyboard input.
+- `BufferedReader` reads text efficiently from a character stream.
+
+### `Scanner`
+
+```java
+import java.util.Scanner;
+
+Scanner scanner = new Scanner(System.in);
+System.out.print("Enter your name: ");
+String name = scanner.nextLine();
+System.out.println("Hello " + name);
+scanner.close();
+```
+
+### `BufferedReader`
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+BufferedReader reader = new BufferedReader(
+    new InputStreamReader(System.in)
+);
+String line = reader.readLine();
+System.out.println(line);
+```
+
+Recall: Which class is simpler for keyboard input? Why can `readLine()` need exception handling?
+
+## Try-with-resources
+
+- A resource is something that should be closed, such as a file or scanner.
+- Try-with-resources closes the resource automatically.
+- The resource must implement `AutoCloseable`.
+- It often removes the need for a manual `finally` block.
+
+```java
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+try (BufferedReader reader = new BufferedReader(new FileReader("data.txt"))) {
+    String line = reader.readLine();
+    System.out.println(line);
+} catch (IOException e) {
+    System.out.println("Could not read the file");
+}
+```
+
+The reader is closed automatically when the `try` block ends.
+
+Recall: What does try-with-resources close for you? Why is this safer than forgetting to close a file?
+
+## Revision method
+
+For every new topic:
+
+1. Read the topic once.
+2. Close the notes.
+3. Answer the recall questions.
+4. Write or predict one tiny example.
+5. Check the notes and fix only what you missed.
+
+Review after:
+
+```text
+1 day -> 3 days -> 7 days -> 14 days -> 30 days
+```
+
+Revise confusing pairs together:
+
+- `static` vs instance members
+- `this()` vs `super()`
+- overloading vs overriding
+- upcasting vs downcasting
+- `String` vs `StringBuilder` vs `StringBuffer`
+- abstract class vs concrete class
+- abstract class vs interface
+- `throw` vs `throws`
 
