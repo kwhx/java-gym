@@ -91,6 +91,8 @@ Another method we have is 'this()', if we use this() we can call the default met
 
 ### Method overriding
 
+- @Override
+
 ### Packages
 
 - package keyword
@@ -111,4 +113,58 @@ Another method we have is 'this()', if we use this() we can call the default met
 
 - `protected` – Accessible within the same package and in subclasses outside the package.
 
-*Note: Protected members in a different-package subclass have additional inheritance/reference restrictions.*
+*Note: Protected members in a different-package subclass have additional inherithat calls this("Generic", 8);.tance/reference restrictions.*
+
+
+### Polymorphism
+
+- compiletime polymorphism [early binding] ,e.g: overloading 
+- runtime polymorphism [late binding] ,e.g: override
+- dynamic method dispatch 
+- type can be parent while object being created  of child, e.g: 
+```java
+A obj1=new B();
+```
+
+### final keyword
+
+- can be used with variable, method, class
+- can be used to stop inheritance and method overriding (when used with a class or method)
+
+### Object class
+
+### Upcasting & Downcasting
+
+### Wrapper Class
+
+- there are certain frameworks which only accepts objects as data instead of usual primitive datatypes, that's where wrapper classes helps
+- for every primitive datatype, we have a class
+- boxing: process of assigning primitive datatype value to  a primitive object type, e.g:
+```java
+int num=7;
+Integer num1=num; //boxing
+```
+
+- boxing, unboxing, autoboxing, autounboxing
+
+### Abstract Keyword
+
+- cant create object of abstract class
+- necessary to implement those methods in child (non-abstract) classes/concrete class, which are abstract in parent class 
+
+### Inner class
+
+- a class inside a class
+- requires object of the outer class to create objct of inner class, e.g:
+```java
+A obj=new A();
+A.B obj1=obj.new B(); //here B is the inner class in A
+```
+
+- only inner class can be static in case of multiple classes 
+
+#### Anonymous Inner Class
+
+- no class kyword, no name
+- directly created during object creation
+- 
