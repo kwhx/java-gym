@@ -170,3 +170,145 @@ A.B obj1=obj.new B(); //here B is the inner class in A
 
 ### Interfaces
  
+- interfaces acts as replacements for abstact classes 
+- method of an interface doesnt need the 'public' and 'abstract' keyword cuz by default every methof of an interface is public and abstract
+- for using an abstract class and implementing its methods in a class, weve always used inheritance (using the 'extends' keyword), in case of interfaces, we use the 'implements' keyword
+- all variables declared inside an interface will be final and static by default
+- a single class can implement multiple interfaces e.g:
+```java
+class B implements A,X{}
+```
+- polymorphism works with interfaces as well, an interface can extend anotehr interface
+
+#### Types of interfaces
+
+- normal : contains multiple methods
+- functional/SAM (single abstract method) : contains only one method; uses annotation "@FunctionalInterface"
+- marker : contains no methods
+
+#### Lambda Expressions
+
+- can only be used with SAMs/functional interfaces
+- basically simplying the anonymous inner class
+- lambda: "->"
+- when theres a single expression, we can reduce the code to even a single line, e.g:
+```java
+A obj=()->System.out.println("abc");
+//or:
+A obj=(int i)->System.out.println("abc");
+```
+- lambda with "return"
+
+### enums
+
+- i dont clearly understand this, will require a code example
+- enum keyword
+- named constants, all objects of an enum are by default constants, named constants
+- use of ".ordinal()" and ".values()"
+- conditional statements can be used with enum
+- an enum is a class but inheritance isnt supported for enums
+- wecan create a constructor inside an enum
+
+### Annotations
+
+- a supplement to the compiler
+- a.k.a. metadata of code 
+- used heavily when working with frameworks
+- e.g: @Override, @Deprecated
+
+
+### Exceptions
+
+#### Type of  errors
+
+- compile time
+- runtime
+- logical
+
+Runtime errors are called exceptions. A runtime error when not handled properly can crash an application (something which we don't want in a critical software), i.e. handling exceptions is very important
+- a statement can be normal or critical, critical statements are the ones having high probability to throw an exception/runtime error. We put such critical statements in a special 'try-catch' block to handle the exception.
+- an exception is returned as an object so the catch block will have to accept an object as the parameter, an object of class 'Exception'
+
+- Exception example classes: ArrayIndexOutOfBoundsException, ArithmeticException, etc.
+- Parent exception catch block shall be the last catch block if there exists multiple catch blocks.
+- Hierarchy:
+
+```mermaid
+  flowchart TD
+  Object --> Throwable
+  Throwable --> Error
+  Throwable --> Exception
+
+  subgraph Errors [" "]
+  Error --> ThreadDeath
+  Error --> VirtualMachineError["Virtual Machine Error"]
+  Error --> IOError
+  VirtualMachineError --> OutOfMemory["Out of Memory"]
+  end
+
+  subgraph Runtime ["Unchecked Exception"]
+  RuntimeException --> Arithmetic["Arithmetic"]
+  RuntimeException --> ArrayIndex["Array Index"]
+  RuntimeException --> NullPointer["Null Pointer"]
+  end
+
+  subgraph Checked [" "]
+  SQLException
+  IOException
+  end
+
+  Exception --> RuntimeException
+  Exception --> SQLException
+  Exception --> IOException
+```
+
+- we cant handle errors, but we can handle exceptions
+- all runtime exceptions are called uncheccked exceptions and rest categories of exceptions are called checked exceptions
+
+#### throw keyword
+
+- throw and throws are two different keywords
+- throw is used to generate an exception, or "throw an exception", by calling the catch block exception class
+
+e.g:
+```java
+public class Demo {
+    public static void main(String a[]) {
+        int i = 20;
+        int j = 0;
+
+        try {
+            j = 18 / i;
+            if (j == 0)
+                throw new ArithmeticException();
+        }
+        catch (ArithmeticException e) {
+            j = 18 / 1;
+            System.out.println("thats the default output");
+        }
+        catch (Exception e) {
+            System.out.println("Something Went wrong.." + e);
+        }
+
+        System.out.println(j);
+    }
+}
+```
+
+#### Custom Exceptions
+
+#### throws keyword
+
+- to duck the exception by making other classes handle the exception instead of the class which originally has the critical statement of exception 
+
+### I/O
+
+- import java.io.BufferedReader;
+import java.io.IOException;
+- use the special 'BufferedReader' class.
+- BufferedReader is shit, dont use(but we'll still have to learn thsi shit cuz its used for reading files and databases as well), need a better method, better method is 'Scanner'
+
+### try with resources
+
+- 'finally' block
+- try with resources is a special advanced concepts introduced in later java versions in which one doesnt even need to use the finally block and the resource will be closed automatically 
