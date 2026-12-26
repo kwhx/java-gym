@@ -167,4 +167,6 @@ A.B obj1=obj.new B(); //here B is the inner class in A
 
 - no class kyword, no name
 - directly created during object creation
-- 
+
+### Interfaces
+ 
