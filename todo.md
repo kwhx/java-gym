@@ -5,3 +5,7 @@
 
 - serialization and deserialization
 - storing values in hard drive, doesnt happen by default for all objects, need to permit certain objects using a marker interface
+
+
+- need to revise everything periodically
+- need heavy fluency drills for all things after wrapper class topic till mastery

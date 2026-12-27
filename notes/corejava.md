@@ -312,3 +312,5 @@ import java.io.IOException;
 
 - 'finally' block
 - try with resources is a special advanced concepts introduced in later java versions in which one doesnt even need to use the finally block and the resource will be closed automatically 
+
+resume from 10:18
